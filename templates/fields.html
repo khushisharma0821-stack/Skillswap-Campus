@@ -1,0 +1,9 @@
+<label>Name <input name="name" value="{{ v.name }}" minlength="2" maxlength="50" required></label>
+<label>Course <input name="course" value="{{ v.course }}" minlength="2" maxlength="50" required></label>
+<label>Year
+  <select name="year">{% for y in ["1st","2nd","3rd","4th"] %}<option {% if v.year == y %}selected{% endif %}>{{ y }}</option>{% endfor %}</select>
+</label>
+<label>I am joining as
+  <select name="role">{% for r in ["Learner","Mentor","Both"] %}<option {% if v.role == r %}selected{% endif %}>{{ r }}</option>{% endfor %}</select>
+</label>
+<label>Bio <textarea name="bio" maxlength="300">{{ v.bio }}</textarea></label>

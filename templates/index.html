@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">A CAMPUS FULL OF PEOPLE WHO KNOW THINGS</p>
+    <h1>Learn together.<br>Grow together.</h1>
+    <p>Find a student who knows what you want to learn. Share a skill in return only if you want to.</p>
+    <a class="btn light" href="{{ url_for('explore') if g.user else url_for('register') }}">{{ "Explore students" if g.user else "Build your profile" }}</a>
+    {% if not g.user %}<a class="hero-login" href="{{ url_for('login') }}">Already a member? Log in</a>{% endif %}
+  </div>
+  <div class="board" aria-label="Example matches">
+    <div class="bubble">🎓 I want to learn Python</div>
+    <div class="bubble right">💡 I can teach that</div>
+    <div class="bubble">🎨 Show me Figma?</div>
+    <div class="bubble right">🤝 Sure, no swap needed</div>
+  </div>
+</section>
+<h2 class="center">A good place to start</h2>
+<section class="grid">
+  <article class="card step"><b>1</b><h3>Make your profile</h3><p>Choose your role and add your skills.</p></article>
+  <article class="card step"><b>2</b><h3>Find a mentor</h3><p>Search by skill or see your recommendations.</p></article>
+  <article class="card step"><b>3</b><h3>Send a request</h3><p>Once accepted, connect by email and start learning.</p></article>
+</section>
+<h2 class="center">Make it your kind of exchange</h2>
+<section class="grid">
+  <article class="card"><h3>🧑‍🏫 Mentor</h3><p>Share what you know and accept the requests you want.</p></article>
+  <article class="card"><h3>📚 Learner</h3><p>Ask for help without having to teach anything.</p></article>
+  <article class="card"><h3>✨ Both</h3><p>Teach one skill and pick up another.</p></article>
+</section>
+{% endblock %}

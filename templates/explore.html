@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import student %}
+{% block content %}
+<h2>Explore students</h2>
+<form class="filters">
+  <input name="q" value="{{ q }}" placeholder="Search name, course or skill" aria-label="Search">
+  <select name="skill" aria-label="Skill"><option value="">All skills</option>
+    {% for s in all_skills %}<option {% if s|lower == skill %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <button class="btn">Search</button>
+  <a href="{{ url_for('explore') }}">Clear</a>
+</form>
+<p class="results-count">{{ people|length }} student{{ "s" if people|length != 1 else "" }} found</p>
+<div class="grid">
+  {% for p in people %}{{ student(p) }}{% else %}<section class="empty-state"><h3>No matches this time</h3><p class="muted">Try a broader search or clear your filters to see all students.</p><a class="btn ghost" href="{{ url_for('explore') }}">Clear filters</a></section>{% endfor %}
+</div>
+{% endblock %}

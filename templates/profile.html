@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="card narrow" method="post">
+  <h2>Your profile</h2>
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  {% set v = g.user %}
+  {% include "fields.html" %}
+  <label>Skills I can teach (Mentor or Both)
+    <input name="teach" value="{{ teach }}" placeholder="Python, Figma"></label>
+  <label>Skills I want to learn (Learner or Both)
+    <input name="learn" value="{{ learn }}" placeholder="Excel, Public Speaking"></label>
+  <p class="muted">Separate skills with commas. Delete a word to remove that skill.</p>
+  <button class="btn">Save profile</button>
+</form>
+{% endblock %}

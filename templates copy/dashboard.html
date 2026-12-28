@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "macros.html" import student, tags %}
+{% block content %}
+<section class="banner">
+  <h2>Hi, {{ g.user.name }} 👋</h2>
+  <p>{{ g.user.course }}, {{ g.user.year }} year · {{ g.user.role }}</p>
+  <p>{{ g.user.bio }}</p>
+  {% if g.user.teach %}<p>Teaching: {{ tags(g.user.teach) }}</p>{% endif %}
+  {% if g.user.learn %}<p>Learning: {{ tags(g.user.learn) }}</p>{% endif %}
+  <a class="btn light" href="{{ url_for('profile') }}">Edit profile</a>
+</section>
+<div class="stats">
+  <div><b>{{ sent|length }}</b>Requests sent</div>
+  <div><b>{{ incoming|selectattr("status","equalto","Pending")|list|length }}</b>Waiting for your reply</div>
+  <div><b>{{ (sent + incoming)|selectattr("status","equalto","Accepted")|list|length }}</b>Accepted</div>
+  <div><b>{{ g.user.teach|length + g.user.learn|length }}</b>My skills</div>
+</div>
+<div class="grid two">
+  <section class="card"><h3>📥 Incoming requests</h3>
+    {% for r in incoming %}
+      <div class="row"><b>{{ r.name }}</b> wants to learn {{ r.skill }} <span class="status {{ r.status }}">{{ r.status }}</span>
+        <p class="muted">{{ r.message }}</p>
+        {% if r.status == "Pending" %}
+          {% for action, label in [("Accepted","Accept"), ("Rejected","Reject")] %}
+          <form class="inline" method="post" action="{{ url_for('respond', req_id=r.id, status=action) }}">
+            <input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="btn {% if label == 'Reject' %}ghost{% endif %}">{{ label }}</button>
+          </form>
+          {% endfor %}
+        {% elif r.status == "Accepted" %}<a href="mailto:{{ r.email }}">{{ r.email }}</a>{% endif %}
+      </div>
+    {% else %}<p class="muted">No incoming requests yet.</p>{% endfor %}
+  </section>
+  <section class="card"><h3>📤 Sent requests</h3>
+    {% for r in sent %}
+      <div class="row"><b>{{ r.skill }}</b> with {{ r.name }} <span class="status {{ r.status }}">{{ r.status }}</span>
+        {% if r.status == "Accepted" %}<p>Contact: <a href="mailto:{{ r.email }}">{{ r.email }}</a></p>{% endif %}
+      </div>
+    {% else %}<p class="muted">Nothing sent yet. <a href="{{ url_for('explore') }}">Find a mentor</a></p>{% endfor %}
+  </section>
+</div>
+{% if g.user.role != "Mentor" %}
+  <h2>Recommended mentors</h2>
+  <div class="grid">{% for p in matches %}{{ student(p) }}{% else %}<p>Add skills you want to learn in your profile to see matches.</p>{% endfor %}</div>
+{% endif %}
+{% endblock %}

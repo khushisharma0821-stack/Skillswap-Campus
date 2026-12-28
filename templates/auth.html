@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="card narrow" method="post">
+  <h2>{{ "Create your account" if mode == "register" else "Welcome back" }}</h2>
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  {% if mode == "register" %}
+    {% set v = request.form %}
+    {% include "fields.html" %}
+  {% endif %}
+  <label>Email <input type="email" name="email" value="{{ request.form.email }}" required></label>
+  <label>Password <input type="password" name="password" minlength="8" required></label>
+  <button class="btn">{{ "Create account" if mode == "register" else "Log in" }}</button>
+  {% if mode == "login" %}<p class="muted">Demo: rohan@demo.edu / demo1234</p>{% endif %}
+</form>
+{% endblock %}

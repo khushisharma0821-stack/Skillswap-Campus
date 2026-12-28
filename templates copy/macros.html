@@ -1,0 +1,23 @@
+{% macro tags(items, kind="") %}{% for s in items %}<span class="tag {{ kind }}">{{ s }}</span>{% endfor %}{% endmacro %}
+
+{% macro student(p) %}
+<article class="card">
+  <div class="who"><b class="avatar">{{ p.name[0]|upper }}</b>
+    <div><h3>{{ p.name }}</h3><span class="muted">{{ p.course }}, {{ p.year }} year · {{ p.role }}</span></div>
+  </div>
+  <p>{{ p.bio }}</p>
+  {% if p.matches %}<p class="match">★ Teaches {{ p.matches|join(", ") }}, which you want to learn</p>{% endif %}
+  {% if p.teach %}<p>Can teach<br>{{ tags(p.teach) }}</p>{% endif %}
+  {% if p.learn %}<p>Wants to learn<br>{{ tags(p.learn, "soft") }}</p>{% endif %}
+  {% if p.teach and g.user.role != "Mentor" %}
+  <details><summary class="btn">Request to learn</summary>
+    <form method="post" action="{{ url_for('send_request', mentor_id=p.id) }}">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <label>Skill <select name="skill">{% for s in p.teach %}<option>{{ s }}</option>{% endfor %}</select></label>
+      <label>Message <textarea name="message" maxlength="200" required placeholder="Hi! I’d like help with..."></textarea></label>
+      <button class="btn">Send request</button>
+    </form>
+  </details>
+  {% endif %}
+</article>
+{% endmacro %}
